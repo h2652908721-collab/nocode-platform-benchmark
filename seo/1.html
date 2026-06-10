@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glide platform speed test at 100k rows — BenchBlip</title>
+<meta name="description" content="You pushed your Glide app to 100k rows and now it crawls. Pages hang on load, filters stutter, and you start wondering if you built on the w">
+<meta property="og:type" content="article"><meta property="og:title" content="Glide platform speed test at 100k rows — BenchBlip">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to BenchBlip</a>
+<h1>Glide platform speed test at 100k rows</h1>
+<p class="intro">You pushed your Glide app to 100k rows and now it crawls. Pages hang on load, filters stutter, and you start wondering if you built on the wrong foundation. This is one of the most common walls no-code builders hit, and the frustrating part is that Glide works so smoothly at 5k rows that nobody warns you it behaves like a different product at scale. Here is what is actually happening under the hood and what you can do about it.</p>
+<h2>Cold load is where you feel it first</h2><p>Glide pulls your data into its own cache layer, and at 100k rows that initial sync from Google Sheets or an external source takes a meaningful hit. Users on mobile or slower connections will notice a blank or spinner state that feels broken. Switching to Glide Tables (native storage) tends to help more than anything else at this scale, but verify the current row limits and plan restrictions on the official Glide site before redesigning your data model around it.</p><h2>Computed columns are the silent bottleneck</h2><p>Math columns, if-then columns, rollups, and relation lookups all get evaluated at sync time or client-side. One or two is fine. Ten of them stacked on a 100k-row table will grind things down noticeably. The fix is simple but requires discipline: pre-compute everything you can in your source before Glide ever sees it. Let your spreadsheet or database do the arithmetic and have Glide just display the result.</p><h2>Filters are faster than you think, with one catch</h2><p>Basic inline search and filter actions run against Glide's local cache, not your original source, so they stay reasonably snappy even at scale. The exception is when your filter condition depends on a computed column or a relation — at that point you are filtering on something Glide has to recalculate, and speed falls off. Design your schema so every filter hits a plain stored value, not a derived one.</p><h2>Row owners is the biggest lever nobody uses early enough</h2><p>Row owners tells Glide to only sync the rows relevant to the signed-in user, instead of loading the entire table to every device. If your app has any kind of per-user data, turning this on can cut the effective dataset each user sees by 90 percent or more. It is the single most impactful change you can make for perceived speed at scale and it costs nothing extra.</p><h2>Knowing when Glide is the wrong tool</h2><p>Glide is a fast frontend layer, not a database engine. If you are doing real-time aggregations across the full 100k rows, supporting concurrent heavy writes, or running multi-table joins live, you are asking it to be something it was not designed for. At that point connecting Glide to a proper backend like Supabase and letting it handle the heavy lifting is the honest call, not a failure — it is just the right tool for the right job.</p>
+<div class="takeaway">👉 This week, archive any rows users no longer actively need, pre-compute your heaviest columns at the source, enable row owners if your data is per-user, and do one test run on a real phone on a mobile connection — those four moves will tell you within an hour whether Glide can carry your load or whether you need a backend behind it.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© BenchBlip</footer>
+</div></body></html>

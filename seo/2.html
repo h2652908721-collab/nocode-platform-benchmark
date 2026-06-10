@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-code platform scalability comparison — BenchBlip</title>
+<meta name="description" content="You picked a no-code tool, built something that actually works, and now you are staring at a pricing page that looks nothing like it did six">
+<meta property="og:type" content="article"><meta property="og:title" content="No-code platform scalability comparison — BenchBlip">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to BenchBlip</a>
+<h1>No-code platform scalability comparison</h1>
+<p class="intro">You picked a no-code tool, built something that actually works, and now you are staring at a pricing page that looks nothing like it did six months ago. Or your app started lagging the moment real users showed up. Scalability is the part no-code demos never show you — and by the time it matters, switching costs are brutal. Here is an honest breakdown of how the major platforms hold up when things get serious.</p>
+<h2>What 「scalability」 really means here</h2><p>People throw this word around, but it covers at least three separate problems: performance under load, data limits, and pricing that does not blow up on you. A platform can handle one fine and fall apart on the others. Before you benchmark anything, figure out which of those three is your actual bottleneck right now.</p><h2>Database and row limits: the hidden ceiling</h2><p>Most no-code platforms store your data internally and almost all of them cap it — by row count, record size, or monthly operations. Bubble, Glide, and Airtable-based stacks all behave differently here. The numbers change with plans and vendors update them constantly, so treat any specific figure you read online as a starting point, not gospel — check the current plan page directly before committing.</p><h2>Performance under real traffic</h2><p>Webflow handles frontend traffic well because it outputs static assets to a CDN. Bubble runs server-side logic on shared infrastructure, which means your app can slow down when the platform is busy — not just when your own users spike. Retool and internal-tool builders tend to fare better because they are not serving public traffic at scale. If you are building something public-facing with heavy logic, test with realistic load before you lock in.</p><h2>Pricing cliffs: the thing that bites you later</h2><p>The scariest scalability problem is not technical — it is the bill. Many platforms have a cheap starter tier and then a dramatic jump to the next level. Run the numbers at 10x your current usage before you build, not after. One growth milestone can double your monthly cost overnight, and that is a horrible time to discover it.</p><h2>When to add a proper backend</h2><p>If your logic is getting complicated or your data is growing fast, pairing a no-code frontend with a real backend — something like Supabase, Xano, or a simple REST API — often extends your runway significantly. It adds setup time upfront, but it separates your data layer from your vendor's pricing and performance ceilings. A lot of serious no-code builders end up here eventually; getting there earlier just hurts less.</p>
+<div class="takeaway">👉 Spend one afternoon mapping your platform's actual limits against your 12-month growth projection — then you will know whether you are building on solid ground or just deferring a painful migration.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© BenchBlip</footer>
+</div></body></html>
